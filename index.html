@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>寫畀晴晴：承諾與照顧計劃</title>
+<meta name="description" content="一份認真嘅檢討與承諾：想用行動好好照顧你。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --pink:#ff8fbf;
+  --pink2:#ffc2dc;
+  --deep:#c2185b;
+  --ink:#5a1035;
+  --card:#fff5fa;
+  --cloud:#ffe3ef;
+  --bad:#ffe6eb;
+  --bad-b:#e57399;
+  --good:#e8f8ef;
+  --good-b:#25a35a;
+  --good-ink:#145a32;
+}
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:linear-gradient(#ff9ec8,#ffbcd9 60%,#ffd6e8);
+  color:var(--ink);
+  font:500 15px/1.6 "Noto Sans TC",system-ui,sans-serif;
+  overflow-x:clip;
+  display:grid;
+  place-items:center;
+  padding:24px 14px 96px;
+  position:relative;
+}
+.px{font-family:"Press Start 2P",monospace}
+button,textarea,input{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fw{position:absolute;inset:0;width:100%;height:100%}
+.cl{position:absolute;bottom:-10px;background:var(--cloud);box-shadow:0 -8px 0 0 #fff0f6}
+.ht{position:absolute;color:#fff;opacity:.7;font-size:18px;animation:fl 9s linear infinite}
+@keyframes fl{from{transform:translateY(110vh)}to{transform:translateY(-20vh)}}
+
+.card{
+  position:relative;
+  z-index:1;
+  width:min(480px,100%);
+  background:var(--card);
+  border:4px solid var(--deep);
+  box-shadow:8px 8px 0 #a3134d;
+  padding:24px 20px 24px;
+  text-align:center;
+}
+.cat{
+  width:92px;
+  height:92px;
+  margin:0 auto 12px;
+  background:#fff;
+  border:4px solid var(--deep);
+  padding:6px;
+  box-shadow:4px 4px 0 var(--pink);
+}
+.cat svg{width:100%;height:100%;display:block;image-rendering:pixelated}
+
+.prog{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin:0 0 16px;
+}
+.dot{
+  width:10px;
+  height:10px;
+  background:#ffd6e8;
+  border:2px solid var(--deep);
+  cursor:pointer;
+  padding:0;
+  transition:transform .15s,background .15s;
+}
+.dot.on{background:var(--deep);transform:scale(1.2)}
+.dot.done{background:var(--pink)}
+
+.badge{
+  display:inline-block;
+  font-size:10px;
+  padding:4px 8px;
+  background:#ffe3ef;
+  border:2px solid var(--deep);
+  color:var(--deep);
+  margin-bottom:8px;
+  letter-spacing:.5px;
+}
+h1{margin:0 0 6px;font-size:clamp(21px,5.6vw,26px);font-weight:900;line-height:1.3;color:var(--deep)}
+.sub{margin:0 0 16px;font-size:14px;color:#8a3a60;line-height:1.5}
+
+.step{display:none}
+.step.on{display:block;animation:pop .32s ease-out}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+
+.nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.btn{
+  background:var(--deep);
+  color:#fff;
+  border:3px solid #7a0d3a;
+  box-shadow:3px 3px 0 #7a0d3a;
+  padding:11px 20px;
+  font-size:15px;
+  font-weight:700;
+  min-height:44px;
+  transition:transform .1s;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #7a0d3a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{
+  background:#fff;
+  color:var(--deep);
+  border:3px solid var(--deep);
+  box-shadow:3px 3px 0 var(--pink);
+  padding:11px 16px;
+  font-size:14px;
+  font-weight:700;
+  min-height:44px;
+}
+.btn-ghost:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+
+.quote{
+  background:#fff;
+  border:3px dashed var(--pink);
+  padding:14px 14px;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--deep);
+  margin:10px 0 14px;
+  text-align:center;
+  line-height:1.65;
+}
+.quote .mark{color:var(--deep);font-weight:900;font-size:22px;line-height:1}
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  text-align:center;
+}
+@media (max-width:380px){
+  .grid2{grid-template-columns:1fr}
+}
+.mini{
+  background:#fff;
+  border:3px solid var(--pink);
+  box-shadow:3px 3px 0 #ffd6e8;
+  padding:12px 11px;
+}
+.mini-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:900;
+  color:#fff;
+  background:var(--deep);
+  padding:2px 6px;
+  margin-bottom:6px;
+}
+.mini h3{margin:0 0 4px;font-size:14.5px;color:var(--deep);font-weight:900}
+.mini p{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+
+.grid3{
+  display:grid;
+  gap:10px;
+  margin:14px 0;
+  text-align:center;
+}
+@media(min-width:380px){.grid3{grid-template-columns:1fr 1fr 1fr}.grid3.two{grid-template-columns:1fr 1fr}}
+.box{
+  background:#fff;
+  border:3px solid var(--pink);
+  padding:12px 10px;
+  border-radius:2px;
+}
+.box .ico{font-size:20px;margin-bottom:4px}
+.box b{display:block;color:var(--deep);font-size:14px;margin-bottom:2px}
+.box p{margin:0;font-size:13px;line-height:1.45;color:#6b2a48}
+
+.stack{display:flex;flex-direction:column;gap:9px;text-align:left}
+.rowcard{
+  background:#fff;
+  border:3px solid var(--pink);
+  box-shadow:3px 3px 0 #ffd6e8;
+  padding:11px 12px;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.num{
+  flex:0 0 auto;
+  min-width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  background:var(--deep);
+  color:#fff;
+  font-size:10px;
+  border:2px solid #7a0d3a;
+}
+.rowcard h3{margin:0 0 2px;font-size:14.5px;font-weight:900;color:var(--deep)}
+.rowcard p{margin:0;font-size:13px;line-height:1.45}
+
+.flow{
+  background:#fff;
+  border:3px solid var(--pink);
+  padding:12px;
+  text-align:center;
+  margin-bottom:10px;
+}
+.flow-title{font-weight:900;font-size:13px;margin-bottom:6px;display:flex;justify-content:center;align-items:center;gap:6px}
+.flow.bad{background:var(--bad);border-color:var(--bad-b)}
+.flow.good{background:var(--good);border-color:var(--good-b)}
+.flow.good .flow-title,.flow.good p{color:var(--good-ink)}
+.flow p{margin:0;font-size:13.5px;line-height:1.55}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.chip{
+  background:#fff;
+  border:2px solid var(--deep);
+  box-shadow:2px 2px 0 var(--pink);
+  padding:6px 10px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--deep);
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  margin-bottom:12px;
+}
+.tab{
+  background:#fff;
+  border:3px solid var(--pink);
+  color:var(--ink);
+  padding:8px 4px;
+  font-size:12px;
+  font-weight:700;
+  min-height:42px;
+  line-height:1.25;
+}
+.tab[aria-selected="true"]{
+  background:var(--deep);
+  border-color:#7a0d3a;
+  color:#fff;
+  box-shadow:2px 2px 0 #7a0d3a;
+}
+.sc-panel{display:none;text-align:left}
+.sc-panel.on{display:block;animation:pop .25s ease-out}
+.sc-head{
+  font-size:14.5px;
+  font-weight:900;
+  color:var(--deep);
+  margin:0 0 8px;
+  text-align:center;
+}
+.cmp{
+  border:3px solid var(--bad-b);
+  background:var(--bad);
+  padding:10px 12px;
+  margin-bottom:8px;
+}
+.cmp.good{border-color:var(--good-b);background:var(--good);color:var(--good-ink)}
+.cmp h4{margin:0 0 5px;font-size:13px;font-weight:900}
+.cmp ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+.cmp li{margin-bottom:3px}
+.dialogue{
+  margin-top:7px;
+  background:#fff;
+  border:2px dashed var(--good-b);
+  padding:7px 9px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--good-ink);
+}
+
+.checkin{
+  margin-top:10px;
+  background:#fff0f6;
+  border:3px solid var(--deep);
+  box-shadow:3px 3px 0 var(--pink);
+  padding:11px 12px;
+  text-align:center;
+}
+.checkin b{color:var(--deep)}
+.checkin p{margin:3px 0 0;font-size:13px;line-height:1.5}
+
+.letter{
+  text-align:left;
+  background:#fff;
+  border:3px dashed var(--pink);
+  padding:16px 16px 14px;
+  font-size:14.5px;
+  line-height:1.8;
+  white-space:pre-line;
+  min-height:190px;
+}
+.sign{text-align:right;margin-top:8px;font-weight:900;color:var(--deep)}
+
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{
+  background:#fff;
+  border:3px solid var(--pink);
+  color:var(--ink);
+  padding:10px 8px;
+  font-size:13px;
+  font-weight:700;
+  min-height:46px;
+  line-height:1.3;
+}
+.opt[aria-pressed="true"]{background:var(--deep);border-color:#7a0d3a;color:#fff}
+#noteTxt{
+  width:100%;
+  margin-top:10px;
+  padding:10px 12px;
+  border:3px solid var(--deep);
+  background:#fff;
+  color:var(--ink);
+  font-size:14px;
+  resize:vertical;
+  min-height:68px;
+}
+.small{font-size:12.5px;color:#a34d77;margin:8px 0 0}
+
+.burst{position:fixed;z-index:5;pointer-events:none;font-size:22px;animation:bu 1.3s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true">
+  <canvas class="fw" id="fw"></canvas>
+  <div class="cl" style="left:-4%;width:38%;height:70px"></div>
+  <div class="cl" style="left:28%;width:30%;height:44px"></div>
+  <div class="cl" style="left:52%;width:34%;height:86px"></div>
+  <div class="cl" style="left:80%;width:30%;height:58px"></div>
+</div>
+
+<main class="card">
+  <div class="cat" id="cat" aria-label="像素熊仔"></div>
+  <div class="prog" id="prog" aria-label="閱讀進度"></div>
+
+  <!-- Step 1: Cover -->
+  <section class="step on" id="s1">
+    <div class="badge px">FOR CHING CHING</div>
+    <h1>寫畀晴晴嘅承諾與照顧計劃</h1>
+    <p class="sub">唔再淨係講「對不起」，<br>係想用真正啱你嘅方式接住你、照顧你。</p>
+    <div class="quote">
+      「少啲敷衍同逃避，<br>多啲穩定、接住同實際行動。」
+    </div>
+    <p style="font-size:13.5px;color:#8a3a60;margin:0 0 6px">呢份嘢唔係交功課，亦唔係想逼你即刻原諒我，<br>係想俾你睇到我有認真聽入耳。</p>
+    <div class="nav">
+      <button class="btn px" id="startBtn" style="font-size:13px;padding:13px 22px">START ♥</button>
+    </div>
+  </section>
+
+  <!-- Step 2: 三個核心 -->
+  <section class="step" id="s2">
+    <div class="badge px">STEP 01</div>
+    <h1>我要改善嘅三個核心</h1>
+    <div class="quote" style="font-weight:500">
+      <div class="mark">“</div>
+      你要嘅唔係事後補救，<br>而係當下有人接住你嘅情緒。<br><br>
+      <span style="color:#8a3a60;font-size:13px">之前係我反應太慢，令你覺得無助同失望。</span>
+    </div>
+    <p class="sub" style="margin-top:4px">我想同你行得更遠。<br>聽返你嘅感受，以後用更啱你嘅方式去愛你、照顧你。</p>
+    <div class="grid3">
+      <div class="box">
+        <div class="ico">⚡</div>
+        <b>果斷做決定</b>
+        <p>唔再猶豫，唔再將選擇題拋畀你。</p>
+      </div>
+      <div class="box">
+        <div class="ico">👂</div>
+        <b>聽明你講「唔要」</b>
+        <p>你話唔要嘅事，唔會再重複提。</p>
+      </div>
+      <div class="box">
+        <div class="ico">❤️</div>
+        <b>先處理情緒</b>
+        <p>收起道理，即刻安撫同陪住你。</p>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn-ghost" data-go="1">上一頁</button>
+      <button class="btn" data-go="3">下一步</button>
+    </div>
+  </section>
+
+  <!-- Step 3: 情緒避風港 + 頂得住 -->
+  <section class="step" id="s3">
+    <div class="badge px">STEP 02</div>
+    <h1>我哋嘅共識：情緒避風港</h1>
+    <p class="sub">你要嘅唔係事後補救，而係當下有人穩穩接住你</p>
+    <div class="flow bad">
+      <div class="flow-title">× 如果我接唔住</div>
+      <p>你一唔開心 → 我就黑面、委屈、慌張 → 你要反過嚟顧我 → 令你更無助爆炸</p>
+    </div>
+    <div class="flow good">
+      <div class="flow-title">✓ 只要我頂得住</div>
+      <p>你有情緒時我穩住唔黑面 → 留空間幫你托底 → 等你舒服返，互相信任你自然會氹返我</p>
+    </div>
+    <div class="quote" style="margin-top:8px;font-weight:500;font-size:14px">
+      <b style="color:var(--deep)">我的角色</b><br>
+      成為你的情緒避風港，唔畀自己慌張影響你。<br><br>
+      「當你有情緒嘅時候，我會先頂得住，唔會將唔開心擺上塊面。因為我信任只要我接得住，等你舒服返之後你會氹返我。」
+    </div>
+    <div class="nav">
+      <button class="btn-ghost" data-go="2">上一頁</button>
+      <button class="btn" data-go="4">點樣做到「頂得住」？</button>
+    </div>
+  </section>
+
+  <!-- Step 4: 點樣頂得住 + 三個行動 -->
+  <section class="step" id="s4">
+    <div class="badge px">STEP 03</div>
+    <h1>具體點樣做到「頂得住」？</h1>
+    <div class="grid3 two">
+      <div class="box">
+        <div class="ico">⚓</div>
+        <b>面不改容</b>
+        <p>語氣平穩，唔露出驚恐或委屈樣。</p>
+      </div>
+      <div class="box">
+        <div class="ico">🤗</div>
+        <b>溫柔轉移</b>
+        <p>直接拖實你，帶你去食嘢或休息。</p>
+      </div>
+    </div>
+    <p class="sub">先穩住自己，先接得住你。<br>當下唔黑面，先處理你嘅感受；<br>我攰或者唔開心，會平心靜氣話你知。</p>
+    <div class="nav">
+      <button class="btn-ghost" data-go="3">上一頁</button>
+      <button class="btn" data-go="5">睇真實情境</button>
+    </div>
+  </section>
+
+  <!-- Step 5: 情境演練 -->
+  <section class="step" id="s5">
+    <div class="badge px">STEP 04</div>
+    <h1>實戰情境演練</h1>
+    <p class="sub">撳唔同掣，睇下以後我會點樣做</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-sc="0">有情緒<br>講氣話</button>
+      <button class="tab" role="tab" aria-selected="false" data-sc="1">腰痛極攰<br>唔舒服</button>
+      <button class="tab" role="tab" aria-selected="false" data-sc="3">日常氹你<br>夾時間</button>
+    </div>
+
+    <div class="sc-panel on" data-panel="0">
+      <div class="sc-head">當你有情緒、語氣轉差或講「唔鍾意你」</div>
+      <div class="cmp">
+        <h4>× 以前（接唔住）</h4>
+        <ul>
+          <li>一秒慌張、黑面委屈，猛發喊喊 sticker</li>
+          <li>問「係咪我做得唔好？」或用碎事轉移話題</li>
+          <li>連環追問逼你即刻原諒，或者敷衍講「你休息先」</li>
+        </ul>
+      </div>
+      <div class="cmp good">
+        <h4>✓ 以後（頂得住）</h4>
+        <ul>
+          <li>深呼吸穩住氣場，唔黑面、唔爭辯對錯</li>
+          <li>直接問你想要我過嚟定係自己靜下，留白唔追魂</li>
+          <li>主動輕攬安撫，或者帶你去食你鍾意嘅嘢</li>
+        </ul>
+        <div class="dialogue">示範對白：「我知你忟緊，唔使急住覆我。我喺度，你靜完隨時搵我。」</div>
+      </div>
+    </div>
+
+    <div class="sc-panel" data-panel="1">
+      <div class="sc-head">當你腰痛、極攰、肚餓、唔舒服或冇電</div>
+      <div class="cmp">
+        <h4>× 以前（做得唔好）</h4>
+        <ul>
+          <li>無視時間同你體力極限，重複提去行街或放狗</li>
+          <li>空口講掛住，在你最需要人時走開咗</li>
+        </ul>
+      </div>
+      <div class="cmp good">
+        <h4>✓ 以後（實際行動）</h4>
+        <ul>
+          <li>即時取消唔適合行程，果斷拍板休息，唔拋選擇題畀你</li>
+          <li>提前問想食暖定清淡，買好熱食、備定溫水喉糖同尿袋</li>
+          <li>較好燈光執好嘢，見面幫你暖手攬實，默默陪你抖</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sc-panel" data-panel="3">
+      <div class="sc-head">日常疲累、接你收工與回應你嘅用心</div>
+      <div class="cmp">
+        <h4>× 以前（細節唔夠周到）</h4>
+        <ul>
+          <li>冇事前夾清楚，令你期待落空</li>
+          <li>收禮物或你用心準備時，回應得唔夠清晰</li>
+        </ul>
+      </div>
+      <div class="cmp good">
+        <h4>✓ 以後（行動類氹法）</h4>
+        <ul>
+          <li>提前幫你執定衫同化妝品</li>
+          <li>接送、帶 Micah 出門、買嘢全部先問清楚同夾好</li>
+          <li>帶埋你鍾意嘅嘢食準時出現</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn-ghost" data-go="4">上一頁</button>
+      <button class="btn" data-go="6">下一步</button>
+    </div>
+  </section>
+
+  <!-- Step 6: 標準步驟 + 日常承諾 -->
+  <section class="step" id="s6">
+    <div class="badge px">STEP 05</div>
+    <h1>以後照顧你嘅標準步驟</h1>
+    <p class="sub">唔靠口講，靠每次出街同日常嘅習慣</p>
+    <div class="stack">
+      <div class="rowcard">
+        <div class="num px">01</div>
+        <div>
+          <h3>出發前準備・事前夾清楚</h3>
+          <p>帶備尿袋與後備方案；接送、帶 Micah 同買嘢全部提前確認。</p>
+        </div>
+      </div>
+      <div class="rowcard">
+        <div class="num px">02</div>
+        <div>
+          <h3>留意你狀態・主動開口問</h3>
+          <p>細心觀察你凍唔凍、攰唔攰、餓唔餓，唔靠估直接問你需要陪定幫手。</p>
+        </div>
+      </div>
+      <div class="rowcard">
+        <div class="num px">03</div>
+        <div>
+          <h3>果斷做決定・用伴侶心態分擔</h3>
+          <p>狀況有變即刻拍板；你話唔好嘅事絕對唔再重複提。</p>
+        </div>
+      </div>
+      <div class="rowcard">
+        <div class="num px">04</div>
+        <div>
+          <h3>事後主動檢討・保持透明安全感</h3>
+          <p>主動問感受唔等你爆，用清楚嘅行動畀足你信心。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:14px">
+      <div class="mini">
+        <span class="mini-tag">日常</span>
+        <h3>情緒穩定一方</h3>
+        <p>你忟嗰陣我唔先崩潰，穩住幫你托底。</p>
+      </div>
+      <div class="mini">
+        <span class="mini-tag">日常</span>
+        <h3>尊重你的節奏</h3>
+        <p>你想靜嗰陣唔連環追魂，安心等你。</p>
+      </div>
+      <div class="mini">
+        <span class="mini-tag">日常</span>
+        <h3>記得小需要</h3>
+        <p>主動留意你凍唔凍、攰唔攰、喉嚨痛唔痛。</p>
+      </div>
+      <div class="mini">
+        <span class="mini-tag">日常</span>
+        <h3>透明與安全感</h3>
+        <p>主動畀足你信心，唔令你估估下。</p>
+      </div>
+    </div>
+
+    <div class="checkin">
+      <b>♥ 每週 1 次 Check-in 約定：</b>
+      <p>搵個輕鬆食飯時間問你：「呢個禮拜我有冇邊度做得唔夠好，或者令你委屈？」聽到即刻微調，唔再積壓問題。</p>
+    </div>
+    <div class="nav">
+      <button class="btn-ghost" data-go="5">上一頁</button>
+      <button class="btn" data-go="7">仲有封信畀你</button>
+    </div>
+  </section>
+
+  <!-- Step 7: Letter -->
+  <section class="step" id="s7">
+    <div class="badge px">STEP 06</div>
+    <h1>仲有一封信畀你</h1>
+    <p class="sub">呢份嘢唔係終點，係一個開始</p>
+    <div class="letter" id="letter"></div>
+    <div class="sign" id="sign"></div>
+    <div class="nav">
+      <button class="btn-ghost" data-go="6">上一頁</button>
+      <button class="btn" data-go="8" id="goLetterNext">睇完喇</button>
+    </div>
+  </section>
+
+  <!-- Step 8: Feedback -->
+  <section class="step" id="s8">
+    <div class="badge px">FINAL</div>
+    <h1>仲有冇漏咗你最在意嘅位？</h1>
+    <p class="sub">可以揀你覺得最重要嘅地方，或者寫低想同小貿貿講嘅嘢</p>
+    <div class="opts" id="opts"></div>
+    <textarea id="noteTxt" maxlength="200" placeholder="如果有邊個 Scenario 我理解錯咗，或者想補充咩，寫喺度話我知…" aria-label="補充想講嘅嘢"></textarea>
+    <div class="nav" style="margin-top:14px">
+      <button class="btn-ghost" data-go="7">再睇封信</button>
+      <button class="btn" id="copy">複製回覆</button>
+    </div>
+    <p class="small" id="copied"></p>
+  </section>
+</main>
+
+<script>
+{
+const CONFIG = {
+  from: "小貿🐻",
+  totalSteps: 8,
+  focusItems: [
+    "情緒穩住唔黑面",
+    "唔好連環追問",
+    "腰痛攰嗰陣即照顧",
+    "提前夾好・果斷決定",
+    "留意細節・保護安全感",
+    "每週 1 次 Check-in"
+  ],
+  letter: "呢排我哋都唔好受，大家都好攰。有好多次你唔開心，我急住氹你、解釋，或者唔停 send 嘢，未必有停低聽清楚你當刻最想要乜；有時見到你情緒嚟到，我亦都太快慌咗，未能好好接住你。對唔住。\n\n其實我寫呢份計劃，唔係想交一份幾完美嘅報告，或者純粹認錯就算。我係真係好珍惜同你一齊嘅日子——返工見到你、收工陪你行一段，對我嚟講都好重要。我亦都好記得我哋之前嘅共識，我想學點樣做一個夠穩陣嘅人去接住你，唔係淨係口講，而係慢慢做俾你睇，亦都信任等你定返落嚟，會返嚟氹返我。\n\n我唔會次次都做得啱。我攰或者唔開心嗰陣，我會話你知，唔係想走，亦唔係怪你；只係我都好想我哋記住彼此係同一隊，當我有說話想講嗰陣，你都肯聽我講，唔好將原本想愛對方嘅心意變成傷害。\n\n多謝你願意坐低睇晒呢啲嘢。如果有邊度你覺得我寫錯，或者漏咗，你話我知。唔使即刻覆，你睇完慢慢諗。"
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Pixel bear
+const P = [
+".KKK......KKK.",
+"KPPPK....KPPPK",
+"KPPKKKKKKKKPPK",
+".KKWWWWWWWWKK.",
+".KWWWWWWWWWWK.",
+"KWWWKWWWWKWWWK",
+"KWWWWWWWWWWWWK",
+"KRRWWWKKWWWRRK",
+"KWWWWKWWKWWWWK",
+".KWWWWKKWWWWK.",
+"..KKKKKKKKKK.."];
+const col = {K:"#7a0d3a",W:"#ffffff",P:"#ff8fbf",R:"#ffb3d1"};
+let r = "";
+P.forEach((row,y)=>[...row].forEach((c,x)=>{ if(col[c]) r += `<rect x="${x}" y="${y+1}" width="1.02" height="1.02" fill="${col[c]}"/>`; }));
+$("cat").innerHTML = `<svg viewBox="0 0 ${P[0].length} ${P.length + 2}" shape-rendering="crispEdges">${r}</svg>`;
+
+// Floating hearts
+const sky = $("sky");
+for (let i=0;i<10;i++){
+  const h=document.createElement("div");
+  h.className="ht";
+  h.textContent="♥";
+  h.style.left=(Math.random()*96)+"%";
+  h.style.animationDelay=(-Math.random()*9)+"s";
+  h.style.fontSize=(12+Math.random()*16)+"px";
+  sky.appendChild(h);
+}
+
+const burst = (x,y) => {
+  for(let i=0;i<14;i++){
+    const b=document.createElement("div");
+    b.className="burst";
+    b.textContent=["♥","✦","♡"][i%3];
+    b.style.left=x+"px";
+    b.style.top=y+"px";
+    b.style.color=["#fff","#c2185b","#ff8fbf"][i%3];
+    b.style.setProperty("--x",(Math.random()*240-120)+"px");
+    b.style.setProperty("--y",(Math.random()*-200-40)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1400);
+  }
+};
+
+// Fireworks
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("fw"), g = cv.getContext("2d");
+  const colors = ["#ffffff","#c2185b","#ffd166","#b05cff","#ff4f8b"];
+  let w, h, parts = [], next = 0, last = 0;
+  const resize = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w*d; cv.height = h*d;
+    g.setTransform(d,0,0,d,0,0);
+  };
+  addEventListener("resize", resize);
+  resize();
+  const boom = () => {
+    // wide screens: burst beside the card so it isn't hidden
+    const side = (w - 480) / 2;
+    const x = side > 120 ? (Math.random() < .5 ? 0 : w - side) + side*(.15 + Math.random()*.7) : w*(.1 + Math.random()*.8);
+    const y = h*(.08 + Math.random()*.5);
+    const c = colors[Math.random()*colors.length|0];
+    for (let i=0;i<44;i++){
+      const a = i/44*Math.PI*2, v = (i%2 ? 1.6 : 3) + Math.random()*.6;
+      parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, c});
+    }
+  };
+  const frame = t => {
+    const k = Math.min((t - last) / 16.7, 3); last = t;
+    g.globalCompositeOperation = "destination-out";
+    g.fillStyle = `rgba(0,0,0,${Math.min(.22*k,1)})`;
+    g.fillRect(0,0,w,h);
+    g.globalCompositeOperation = "source-over";
+    if (t > next){ boom(); next = t + 600 + Math.random()*700; }
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts){
+      p.x += p.vx*k; p.y += p.vy*k;
+      p.vx *= .975**k; p.vy = p.vy*.975**k + .03*k;
+      p.life -= .014*k;
+      g.globalAlpha = Math.max(p.life,0);
+      g.fillStyle = p.c;
+      g.fillRect(p.x, p.y, 3.5, 3.5);
+    }
+    g.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+
+// Progress dots
+let cur = 1;
+const prog = $("prog");
+for(let i=1;i<=CONFIG.totalSteps;i++){
+  const d = document.createElement("button");
+  d.className = "dot" + (i===1?" on":"");
+  d.title = `第 ${i} 頁`;
+  d.setAttribute("aria-label", `跳去第 ${i} 頁`);
+  d.addEventListener("click", () => show(i));
+  prog.appendChild(d);
+}
+
+let typed = false;
+function typeLetter(){
+  if (typed) return;
+  typed = true;
+  const el = $("letter"), txt = CONFIG.letter, chars = Array.from(txt);
+  $("sign").textContent = "—— " + CONFIG.from;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { el.textContent = txt; return; }
+  let i = 0;
+  const tick = () => {
+    el.textContent = chars.slice(0, ++i).join("");
+    if (i < chars.length) setTimeout(tick, 28);
+  };
+  tick();
+}
+
+function show(n){
+  cur = n;
+  document.querySelectorAll(".step").forEach(s => s.classList.remove("on"));
+  $("s"+n).classList.add("on");
+  document.querySelectorAll(".dot").forEach((d,idx)=>{
+    d.classList.toggle("on", idx+1 === n);
+    d.classList.toggle("done", idx+1 < n);
+  });
+  if (n === 7) typeLetter();
+  if (n === 8) updateReply();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("startBtn").addEventListener("click", e => {
+  burst(e.clientX, e.clientY);
+  setTimeout(() => show(2), 320);
+});
+
+document.querySelectorAll("[data-go]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = +btn.dataset.go;
+    if (target === 8 && cur === 7) {
+      $("letter").textContent = CONFIG.letter;
+      $("sign").textContent = "—— " + CONFIG.from;
+    }
+    show(target);
+  });
+});
+
+// Scenario tabs
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    const id = tab.dataset.sc;
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
+    document.querySelectorAll(".sc-panel").forEach(p => p.classList.toggle("on", p.dataset.panel === id));
+  });
+});
+
+// Final feedback options
+$("opts").innerHTML = CONFIG.focusItems.map((a,i)=>`<button class="opt" aria-pressed="false" data-i="${i}">${esc(a)}</button>`).join("");
+const picked = new Set();
+$("opts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const i = +b.dataset.i;
+  picked.has(i) ? picked.delete(i) : picked.add(i);
+  b.setAttribute("aria-pressed", picked.has(i));
+  updateReply();
+});
+$("noteTxt").addEventListener("input", updateReply);
+
+let replyText = "";
+function updateReply(){
+  const items = [...picked].sort((a,b)=>a-b).map(i=>CONFIG.focusItems[i]);
+  const note = $("noteTxt").value.trim();
+  const lines = ["我睇完你份承諾與照顧計劃網頁喇！"];
+  if (items.length) lines.push("我最在意：" + items.join("、"));
+  if (note) lines.push("想補充：" + note);
+  if (!items.length && !note) lines.push("我會慢慢睇你之後嘅行動～");
+  replyText = lines.join("\n");
+}
+
+$("copy").addEventListener("click", async () => {
+  updateReply();
+  try {
+    await navigator.clipboard.writeText(replyText);
+    $("copied").textContent = "已複製，貼返畀小貿貿就得 ♥";
+  } catch {
+    $("copied").textContent = "複製唔到，截圖傳返畀小貿貿都得";
+  }
+});
+
+updateReply();
+}
+</script>
+</body>
+</html>
